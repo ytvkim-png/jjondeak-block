@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#FFF7EB">
+<meta name="description" content="쫀득 블록 — 트레이 조각을 끌어다 8×8 보드에 맞추는 한 손 블록 퍼즐 게임. 끝없는 스테이지와 무료 무제한 이어하기로 무한 도전! 로그인 없음, 광고 없음, 오프라인 플레이.">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="쫀득 블록">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
+<link rel="icon" type="image/png" sizes="512x512" href="./icons/icon-512.png">
+<link rel="apple-touch-icon" sizes="180x180" href="./icons/icon-180.png">
+<title>쫀득 블록</title>
+<style>:root{--ink:#4a3324;--ink2:#7b5a3e;--muted:#b38b64;--accent:#ff8a5b;--accent-deep:#e5603a;--gold:#ffb42e;--green:#23a260;--line:#ffdfc0;--card:#fffbf4}*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html,body{height:100%;margin:0;padding:0;overflow:hidden}html{-webkit-text-size-adjust:100%}body{color:var(--ink);-webkit-user-select:none;user-select:none;touch-action:manipulation;overscroll-behavior:none;background:radial-gradient(circle at 14% 4%,#fffdf6 0%,#fffdf600 44%),radial-gradient(circle at 88% 98%,#ffd9c7 0%,#ffd9c700 46%),radial-gradient(circle at 8% 92%,#ffe9c5 0%,#ffe9c500 42%),linear-gradient(#fff7eb 0%,#ffefd9 55%,#ffe4ce 100%);font-family:Pretendard,-apple-system,BlinkMacSystemFont,Apple SD Gothic Neo,Noto Sans KR,Noto Sans CJK KR,Malgun Gothic,sans-serif}[hidden]{display:none!important}#app{flex-direction:column;width:100%;height:100dvh;max-height:100dvh;display:flex;position:relative;overflow:hidden}#hud{padding:calc(env(safe-area-inset-top,0px) + 8px) max(10px, calc((100vw - 620px) / 2)) 4px;flex:none;align-items:center;gap:6px;display:flex}.stat{background:#ffffffd1;border-radius:14px;flex-direction:column;min-width:0;padding:4px 10px 5px;line-height:1.05;display:flex;box-shadow:0 2px #cd965f40,inset 0 0 0 1.5px #ffffffe6}.stat.score{flex:auto}.stat.best{flex:0 auto}.stat .k{letter-spacing:.08em;color:#c08a55;font-size:9.5px;font-weight:800}.stat .v{letter-spacing:-.02em;font-variant-numeric:tabular-nums;color:var(--accent-deep);white-space:nowrap;text-overflow:ellipsis;font-size:clamp(15px,5.2vw,22px);font-weight:900;line-height:1.15;overflow:hidden}.stat.best .v{color:#8a6a4a;font-size:clamp(12px,4vw,15.5px)}.stage-pill{background:linear-gradient(#ffebcb 0%,#ffd8ac 100%);border-radius:14px;flex-direction:column;flex:none;align-items:center;gap:4px;min-width:56px;padding:5px 8px 6px;display:flex;box-shadow:0 2px #cd965f52,inset 0 0 0 1.5px #ffffffd9}.stage-pill .k{letter-spacing:.04em;color:#b0531a;white-space:nowrap;font-size:9.5px;font-weight:900;line-height:1}.stage-pill .k b{color:var(--accent-deep);font-variant-numeric:tabular-nums;font-size:13px}.stage-pill .bar{background:#ffffffd9;border-radius:3px;width:46px;height:5px;overflow:hidden;box-shadow:inset 0 0 0 1px #c8783c40}.stage-pill .bar i{background:linear-gradient(90deg,#ffc23e,#ff7a45);border-radius:3px;width:0%;height:100%;transition:width .25s ease-out;display:block}.stage-pill.bump{animation:.5s ease-out stageBump}@keyframes stageBump{0%{transform:scale(1)}35%{transform:scale(1.16)}to{transform:scale(1)}}.icon-btn{color:#7b5a3e;cursor:pointer;touch-action:manipulation;background:#ffffffd1;border:0;border-radius:14px;flex:none;place-items:center;width:40px;height:40px;padding:0;display:grid;box-shadow:0 2px #cd965f40,inset 0 0 0 1.5px #ffffffe6}.icon-btn svg{width:21px;height:21px}.icon-btn .off,.icon-btn.muted .on{display:none}.icon-btn.muted .off{display:block}.icon-btn.muted{color:#c29a76}#chips{flex:none;justify-content:center;align-items:center;gap:6px;height:26px;display:flex}.chip{letter-spacing:.02em;white-space:nowrap;border-radius:999px;align-items:center;gap:4px;height:22px;padding:0 10px;font-size:11.5px;font-weight:900;display:inline-flex}.chip.combo{color:#7a3b06;background:linear-gradient(#ffd88a,#ffb24a);box-shadow:0 2px #be6e1e59}.chip.combo b{font-size:13px}.chip.fever{color:#fff;background:linear-gradient(#ff8f8f,#ff5e7e);animation:.8s ease-in-out infinite alternate feverChip;box-shadow:0 2px #b4325066}@keyframes feverChip{0%{transform:scale(1)}to{transform:scale(1.07)}}#stage{flex:auto;min-height:0;position:relative}#game{touch-action:none;width:100%;height:100%;display:block;position:absolute;inset:0}#banner{z-index:32;text-align:center;pointer-events:none;white-space:nowrap;background:#fffbf2ed;border-radius:26px;padding:12px 24px 13px;position:absolute;top:36%;left:50%;transform:translate(-50%,-50%);box-shadow:0 12px 28px #78461e3d,inset 0 0 0 2px #ffcd8cf2}#banner .b-kicker{letter-spacing:-.02em;color:var(--accent-deep);font-size:clamp(26px,8.6vw,44px);font-weight:900;line-height:1.02}#banner .b-main{color:var(--ink);font-variant-numeric:tabular-nums;margin-top:2px;font-size:clamp(20px,6.6vw,34px);font-weight:900;line-height:1.12}#banner .b-sub{color:var(--ink2);margin-top:3px;font-size:13.5px;font-weight:800}#banner .b-sub:empty{display:none}#banner[data-tone=gold] .b-kicker{color:#e89a00;text-shadow:0 0 20px #ffbe3cbf}#banner[data-tone=mint] .b-kicker{color:#1e9e64}#banner[data-tone=pink] .b-kicker{color:#e8447a}#banner.run{animation:1.15s cubic-bezier(.2,.8,.3,1) both bannerPop}@keyframes bannerPop{0%{opacity:0;transform:translate(-50%,-50%)scale(.5)rotate(-4deg)}14%{opacity:1;transform:translate(-50%,-50%)scale(1.12)rotate(1deg)}24%{transform:translate(-50%,-50%)scale(1)}76%{opacity:1;transform:translate(-50%,-50%)scale(1)}to{opacity:0;transform:translate(-50%,-56%)scale(.94)}}#hint{z-index:22;color:#fff;white-space:nowrap;pointer-events:none;background:#ff7a46f5;border-radius:999px;padding:6px 14px;font-size:12.5px;font-weight:800;position:absolute;top:8px;left:50%;transform:translate(-50%);box-shadow:0 4px 12px #c8502859}#footer{padding:6px max(10px, calc((100vw - 620px) / 2)) calc(env(safe-area-inset-bottom,0px) + 10px);flex:none;justify-content:center;gap:8px;display:flex}.item-btn{max-width:190px;height:56px;color:var(--ink);cursor:pointer;touch-action:manipulation;background:linear-gradient(#fff 0%,#fff1de 100%);border:0;border-radius:18px;flex:1 1 0;justify-content:center;align-items:center;gap:7px;min-width:0;padding:0 6px;display:flex;box-shadow:0 4px #cd965f59,inset 0 0 0 1.5px #ffffffe6}.item-btn:active{transform:translateY(2px);box-shadow:0 2px #cd965f59}.item-btn .ico{color:#a04e16;background:linear-gradient(#ffe1b8,#ffc98c);border-radius:11px;flex:none;place-items:center;width:30px;height:30px;display:grid}.item-btn .ico svg{width:18px;height:18px}.item-btn .txt{flex-direction:column;align-items:flex-start;min-width:0;line-height:1.12;display:flex}.item-btn b{letter-spacing:-.01em;font-size:14px;font-weight:900}.item-btn small{color:#b07a4a;white-space:nowrap;font-size:10.5px;font-weight:800}.item-btn.empty{opacity:.55}.item-btn.empty small{color:#b5453b}.item-btn.active{background:linear-gradient(#ffd9b8 0%,#ffb388 100%);transform:translateY(2px);box-shadow:0 2px #be643273,inset 0 0 0 2px #ff7a3c}#fx{z-index:30;pointer-events:none;width:100%;height:100%;position:fixed;inset:0}#fx-ring{z-index:35;pointer-events:none;opacity:0;transition:opacity .3s;position:absolute;inset:0;box-shadow:inset 0 0 0 4px #ffb62ee6,inset 0 0 46px 8px #ffc4467a}#fx-ring.on{opacity:1;animation:1.3s ease-in-out infinite feverPulse}@keyframes feverPulse{0%,to{opacity:.72}50%{opacity:1}}.overlay{z-index:40;-webkit-backdrop-filter:blur(5px);background:#fff2e2c7;justify-content:center;align-items:center;padding:16px;display:flex;position:absolute;inset:0;overflow-y:auto}.start-card,.over-card{background:var(--card);text-align:center;border-radius:30px;width:100%;max-width:400px;margin:auto;padding:20px;box-shadow:0 18px 46px #78461e40,inset 0 0 0 2px #ffe3c0}#logo-blocks{width:132px;height:99px;margin:0 auto;display:block}.start-card h1{letter-spacing:-.04em;color:#5a3418;margin:6px 0 0;font-size:40px;font-weight:900;line-height:1.05}.tagline{color:#a2551f;margin:6px 0 12px;font-size:14px;font-weight:800}.tagline b{color:var(--accent-deep)}.how{text-align:left;flex-direction:column;gap:7px;margin:0 0 12px;padding:0;list-style:none;display:flex}.how li{color:#6b4526;background:#fff4e4;border-radius:16px;align-items:flex-start;gap:10px;padding:8px 12px;font-size:12.8px;font-weight:700;line-height:1.45;display:flex}.how .num{color:#fff;background:linear-gradient(#ffb35c,#ff7a45);border-radius:50%;flex:none;place-items:center;width:22px;height:22px;font-size:12px;font-weight:900;display:grid;box-shadow:0 2px #be5a2859}.start-record{color:#a07850;margin-bottom:12px;font-size:12.5px;font-weight:800}.start-record b{color:var(--accent-deep);font-size:14px}.big-btn{cursor:pointer;color:#fff;touch-action:manipulation;background:linear-gradient(#ffa55c 0%,#ff7a45 100%);border:0;border-radius:20px;flex-direction:column;align-items:center;gap:2px;width:100%;padding:13px 16px 12px;display:flex;box-shadow:0 5px #d9561f,0 12px 22px #dc6e3259}.big-btn:active{transform:translateY(3px);box-shadow:0 2px #d9561f}.big-btn span{letter-spacing:-.01em;font-size:19px;font-weight:900}.big-btn small{opacity:.92;font-size:11px;font-weight:800}.big-btn.continue{background:linear-gradient(#ffc24a 0%,#ff8a3c 100%);animation:1.2s ease-in-out infinite continuePulse;box-shadow:0 5px #c96a12,0 12px 24px #e68c286b}@keyframes continuePulse{0%,to{box-shadow:0 5px #c96a12,0 12px 24px #e68c286b,0 0 #ffbe468c}50%{box-shadow:0 5px #c96a12,0 12px 28px #e68c289e,0 0 0 12px #ffbe4600}}.ghost-btn{color:#7b4a2a;cursor:pointer;touch-action:manipulation;background:#fff1de;border:0;border-radius:18px;width:100%;margin-top:10px;padding:12px;font-size:14.5px;font-weight:900;box-shadow:inset 0 0 0 2px #ffddb8}.over-kicker{letter-spacing:.18em;color:#c58a55;font-size:13px;font-weight:900}.over-chips{justify-content:center;gap:6px;margin:8px 0;display:flex}.over-chips .chip.stage{color:#8a4a16;background:linear-gradient(#ffe9c7,#ffd7a8);box-shadow:0 2px #be783240}.over-chips .chip.cont{color:#8a6a4a;background:#fff1de;box-shadow:inset 0 0 0 1.5px #ffe0bc}.over-score-label{color:#b08055;letter-spacing:.05em;font-size:11.5px;font-weight:800}.over-score{color:var(--accent-deep);letter-spacing:-.03em;font-variant-numeric:tabular-nums;font-size:46px;font-weight:900;line-height:1.1}.over-compare{color:#2e9c70;min-height:18px;margin:2px 0 10px;font-size:12.5px;font-weight:800}.over-stats{gap:8px;margin:0 0 14px;display:flex}.over-stats>div{background:#fff4e4;border-radius:14px;flex-direction:column;flex:1;gap:2px;padding:8px 4px;display:flex}.over-stats span{color:#b08055;font-size:10.5px;font-weight:800}.over-stats b{color:#5a3418;font-size:14px;font-weight:900}@media (height<=640px){.start-card,.over-card{padding:14px 16px}#logo-blocks{width:104px;height:78px}.start-card h1{font-size:32px}.how li{padding:6px 10px;font-size:12px}.over-score{font-size:38px}}</style>
+  <script type="module" crossorigin src="./assets/index-BuxV1DlZ.js"></script>
+</head>
+<body>
+<div id="app">
+  <div id="fx-ring" aria-hidden="true"></div>
+
+  <header id="hud">
+    <div class="stat score"><span class="k">SCORE</span><b class="v" id="hud-score">0</b></div>
+    <div class="stat best"><span class="k">BEST</span><b class="v" id="hud-best">0</b></div>
+    <div class="stage-pill" id="stage-pill">
+      <span class="k">STAGE <b id="stage-num">1</b></span>
+      <span class="bar"><i id="stage-bar"></i></span>
+    </div>
+    <button id="btn-mute" class="icon-btn" aria-label="소리 끄기" aria-pressed="false">
+      <svg class="on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M4 9.5v5h3.4L12 18.6V5.4L7.4 9.5H4z"/>
+        <path d="M15.5 9a4.2 4.2 0 0 1 0 6"/>
+        <path d="M18.2 6.4a8 8 0 0 1 0 11.2"/>
+      </svg>
+      <svg class="off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M4 9.5v5h3.4L12 18.6V5.4L7.4 9.5H4z"/>
+        <path d="m16 9.5 5 5M21 9.5l-5 5"/>
+      </svg>
+    </button>
+  </header>
+
+  <div id="chips" aria-live="polite">
+    <span class="chip combo" id="combo-chip" hidden>COMBO <b id="combo-num">×2</b></span>
+    <span class="chip fever" id="fever-chip" hidden>FEVER <b>×2</b></span>
+  </div>
+
+  <main id="stage">
+    <canvas id="game" aria-label="쫀득 블록 8x8 보드"></canvas>
+    <div id="banner" data-kind="" data-tone="orange" hidden>
+      <div class="b-kicker" id="banner-kicker"></div>
+      <div class="b-main" id="banner-main"></div>
+      <div class="b-sub" id="banner-sub"></div>
+    </div>
+    <div id="hint" hidden>터뜨릴 보드 칸을 탭하세요</div>
+  </main>
+
+  <footer id="footer">
+    <button class="item-btn" id="btn-rotate" aria-label="회전 아이템">
+      <span class="ico">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M20 11a8 8 0 1 0-2.3 5.7"/>
+          <path d="M20 4.5V11h-6.2"/>
+        </svg>
+      </span>
+      <span class="txt"><b>회전</b><small id="rotate-left">1개 남음</small></span>
+    </button>
+    <button class="item-btn" id="btn-bomb" aria-label="폭탄 아이템">
+      <span class="ico">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 2.4 13.8 7.8 18.8 5.2 16.2 10.2 21.6 12 16.2 13.8 18.8 18.8 13.8 16.2 12 21.6 10.2 16.2 5.2 18.8 7.8 13.8 2.4 12 7.8 10.2 5.2 5.2 10.2 7.8Z" fill="currentColor" stroke="none"/>
+        </svg>
+      </span>
+      <span class="txt"><b>폭탄</b><small id="bomb-left">1개 남음</small></span>
+    </button>
+    <button class="item-btn" id="btn-swap" aria-label="교체 아이템">
+      <span class="ico">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M4 8h14l-3.4-3.4M20 16H6l3.4 3.4"/>
+        </svg>
+      </span>
+      <span class="txt"><b>교체</b><small id="swap-left">1개 남음</small></span>
+    </button>
+  </footer>
+
+  <canvas id="fx" aria-hidden="true"></canvas>
+
+  <section id="start-overlay" class="overlay" aria-label="쫀득 블록 시작">
+    <div class="start-card">
+      <canvas id="logo-blocks" width="264" height="198" aria-hidden="true"></canvas>
+      <h1>쫀득 블록</h1>
+      <p class="tagline">끝없는 <b>8×8</b> 블록 맞추기 퍼즐</p>
+      <ul class="how">
+        <li><span class="num">1</span><span>트레이 조각을 끌어다 보드에 쏙! 탭으로 고르고 보드를 탭해도 놓여요</span></li>
+        <li><span class="num">2</span><span>가로·세로 한 줄을 가득 채우면 팡! 연속으로 지우면 콤보·FEVER ×2</span></li>
+        <li><span class="num">3</span><span>자리가 없어도 <b>무료 이어하기</b>로 끝없이 도전!</span></li>
+      </ul>
+      <div class="start-record">최고 <b id="start-best">0</b>점 · 최고 스테이지 <b id="start-best-stage">1</b></div>
+      <button id="btn-start" class="big-btn"><span>시작하기</span><small>무료 · 광고 없음 · 오프라인 플레이</small></button>
+    </div>
+  </section>
+
+  <section id="over-overlay" class="overlay" aria-label="게임 결과" hidden>
+    <div class="over-card">
+      <div class="over-kicker">GAME OVER</div>
+      <div class="over-chips">
+        <span class="chip stage">STAGE <b id="over-stage">1</b></span>
+        <span class="chip cont">이어하기 <b id="over-continues">0</b>회</span>
+      </div>
+      <div class="over-score-label">이번 판 점수</div>
+      <div class="over-score" id="over-score">0</div>
+      <div class="over-compare" id="over-compare"></div>
+      <div class="over-stats">
+        <div><span>도달 스테이지</span><b id="over-stats-stage">1</b></div>
+        <div><span>최대 콤보</span><b id="over-stats-combo">0</b></div>
+        <div><span>지운 줄</span><b id="over-lines">0줄</b></div>
+      </div>
+      <button id="btn-continue" class="big-btn continue" aria-label="이어하기 (무료) — 보드를 비우고 계속 도전"><span>이어하기 (무료)</span><small>꽉 찬 곳을 비우고 바로 계속!</small></button>
+      <button id="btn-retry" class="ghost-btn">새로 시작</button>
+    </div>
+  </section>
+</div>
+<script>
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', function () {
+      navigator.serviceWorker.register('./sw.js').catch(function () {});
+    });
+  }
+</script>
+</body>
+</html>
