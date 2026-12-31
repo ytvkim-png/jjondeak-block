@@ -1,11 +1,11 @@
 /* 쫀득 블록 — 오프라인 캐시 서비스 워커
  * 앱 셸(HTML·JS·아이콘·매니페스트·개인정보처리방침)을 캐시해서 오프라인에서도 게임이 열립니다.
  * 파일 내용을 바꾸면 CACHE_VERSION을 올려 주세요. */
-const CACHE_VERSION = 'jjondeuk-block-v1';
+const CACHE_VERSION = 'jjondeuk-block-v2';
 const APP_SHELL = [
   './',
   './index.html',
-  './assets/index-BuxV1DlZ.js',
+  './assets/index-BOuO5RwW.js',
   './manifest.webmanifest',
   './privacy.html',
   './icons/icon-180.png',
